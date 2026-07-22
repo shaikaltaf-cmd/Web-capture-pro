@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Capture Pro</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <span class="logo-icon">📷</span>
+        <h1 class="title">Web Capture Pro</h1>
+      </div>
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme">🌙</button>
+    </header>
+
+    <!-- Capture Buttons -->
+    <div class="capture-buttons">
+      <button class="btn btn-primary" id="captureFullPage">
+        <span class="btn-icon">⬛</span>
+        Capture Full Page
+      </button>
+      <button class="btn btn-secondary" id="captureVisible">
+        <span class="btn-icon">🖥️</span>
+        Capture Visible Area
+      </button>
+    </div>
+
+    <!-- Export Format -->
+    <div class="section">
+      <label class="section-label">Export Format</label>
+      <div class="radio-group">
+        <label class="radio-option">
+          <input type="radio" name="format" value="png" checked />
+          <span class="radio-custom"></span>
+          <span class="radio-text">PNG</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="format" value="jpeg" />
+          <span class="radio-custom"></span>
+          <span class="radio-text">JPEG</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="format" value="pdf" />
+          <span class="radio-custom"></span>
+          <span class="radio-text">PDF</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Quality -->
+    <div class="section">
+      <label class="section-label">Quality</label>
+      <div class="quality-group">
+        <button class="quality-btn" data-quality="2">High</button>
+        <button class="quality-btn active" data-quality="2.5">Very High</button>
+        <button class="quality-btn" data-quality="3">Ultra</button>
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="section progress-section" id="progressSection" style="display:none;">
+      <div class="progress-header">
+        <label class="section-label">Progress</label>
+        <button class="cancel-btn" id="cancelCapture">✕ Cancel</button>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <p class="progress-text" id="progressText">Initializing...</p>
+    </div>
+
+    <!-- Preview -->
+    <div class="section preview-section" id="previewSection" style="display:none;">
+      <label class="section-label">Preview</label>
+      <div class="preview-wrap">
+        <img id="previewImg" class="preview-img" alt="Captured preview" />
+        <div class="preview-overlay" id="previewOverlay">
+          <span class="preview-pdf-icon">📄</span>
+          <span>PDF Ready</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Download -->
+    <div class="section download-section" id="downloadSection" style="display:none;">
+      <button class="btn btn-success" id="downloadBtn">
+        <span class="btn-icon">⬇️</span>
+        Download
+      </button>
+      <button class="btn btn-outline" id="newCaptureBtn">
+        <span class="btn-icon">🔄</span>
+        New Capture
+      </button>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+  </div>
+
+  <script src="lib/html2canvas.min.js"></script>
+  <script src="lib/jspdf.min.js"></script>
+  <script src="utils.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
